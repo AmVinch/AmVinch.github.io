@@ -7,7 +7,7 @@
 <meta property="og:title" content="재민 · 유빈 결혼합니다">
 <meta property="og:description" content="2027년 11월 07일 토요일 오후 1시">
 <!-- 카톡 공유 미리보기 이미지가 필요하면 아래 주석을 풀고 이미지 주소를 넣으세요 -->
-<!-- <meta property="og:image" content="https://AmVinch.github.io/저장소이름/cover.jpg"> -->
+<meta property="og:image" content="https://AmVinch.github.io/저장소이름/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
@@ -115,6 +115,53 @@
   footer .btn{max-width:240px;margin:0 auto 28px}
   footer p{font-size:14px;color:var(--muted)}
 
+  /* Gallery */
+  section.gallery{padding:84px 20px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .ph{aspect-ratio:3/4;background:var(--mist);border:0;padding:0;overflow:hidden;cursor:pointer;display:block}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+  .lb{position:fixed;inset:0;background:rgba(20,28,24,.95);display:none;align-items:center;justify-content:center;z-index:50;touch-action:pan-y}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:82vh;display:block}
+  .lb button{position:absolute;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:16px;font-size:28px;line-height:1}
+  .lb .x{top:max(8px,env(safe-area-inset-top,0px));right:8px}
+  .lb .pv{left:0;top:50%;transform:translateY(-50%)}
+  .lb .nx{right:0;top:50%;transform:translateY(-50%)}
+  .lb .cnt{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:0;right:0;color:#fff;font-size:14px;opacity:.8}
+  .lb button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+
+  /* Music */
+  #music{
+    position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:max(14px,calc(50% - 226px));
+    width:42px;height:42px;border-radius:50%;border:1px solid var(--ink);background:var(--paper);
+    color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;padding:0;
+  }
+  #music[hidden]{display:none}
+  #music svg{width:20px;height:20px}
+  #music .off{display:none}
+  #music.paused .on{display:none}
+  #music.paused .off{display:block}
+  #music:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+
+  /* Guestbook */
+  .gb-form{display:flex;flex-direction:column;gap:8px;text-align:left;margin-bottom:36px}
+  .gb-form input,.gb-form textarea{
+    width:100%;font:inherit;font-size:16px;color:var(--ink);background:transparent;
+    border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;
+  }
+  .gb-form textarea{min-height:104px;resize:vertical}
+  .gb-form input:focus,.gb-form textarea:focus{outline:2px solid var(--sage);outline-offset:0;border-color:var(--sage)}
+  .gb-form .btn{flex:none;background:var(--ink);color:var(--paper)}
+  .gb-form .btn:disabled{opacity:.5}
+  .gb-list{text-align:left}
+  .gb-item{padding:18px 0;border-top:1px solid var(--line)}
+  .gb-item .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
+  .gb-item b{font-size:15px}
+  .gb-item time{font-size:13px;color:var(--muted)}
+  .gb-item p{font-size:15px;white-space:pre-wrap;word-break:break-word}
+  .gb-empty{font-size:15px;color:var(--muted);text-align:center}
+
   /* Toast */
   #toast{
     position:fixed;left:50%;bottom:calc(32px + env(safe-area-inset-bottom,0px));
@@ -143,6 +190,12 @@
     <p>서로 다른 길을 걸어온 두 사람이<br>같은 길을 함께 걸으려 합니다.</p>
     <p>저희의 첫걸음을 지켜봐 주시고<br>따뜻한 마음으로 축복해 주시면<br>더없는 기쁨이겠습니다.</p>
     <div class="parents" id="parents"></div>
+  </section>
+
+  <!-- 갤러리 -->
+  <section class="gallery" id="gallerySec">
+    <h2>갤러리</h2>
+    <div class="grid" id="grid"></div>
   </section>
 
   <!-- 3. 일시 / 달력 -->
@@ -177,12 +230,36 @@
     <div id="accounts"></div>
   </section>
 
+  <!-- 방명록 -->
+  <section>
+    <h2>방명록</h2>
+    <form class="gb-form" id="gbForm">
+      <input id="gbName" type="text" maxlength="20" placeholder="이름" autocomplete="name" required>
+      <textarea id="gbMsg" maxlength="200" placeholder="축하 메시지를 남겨주세요 (200자 이내)" required></textarea>
+      <button class="btn" id="gbSend" type="submit">남기기</button>
+    </form>
+    <div class="gb-list" id="gbList"></div>
+  </section>
+
   <footer>
     <button class="btn" id="share" type="button">청첩장 링크 복사</button>
     <p id="foot"></p>
   </footer>
 
 </main>
+<button id="music" class="paused" type="button" aria-label="배경음악 켜기/끄기" hidden>
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+</button>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button class="x" id="lbX" type="button" aria-label="닫기">×</button>
+  <button class="pv" id="lbP" type="button" aria-label="이전 사진">‹</button>
+  <img id="lbImg" alt="">
+  <button class="nx" id="lbN" type="button" aria-label="다음 사진">›</button>
+  <div class="cnt" id="lbC"></div>
+</div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -194,10 +271,21 @@ const INFO = {
   bride: "유빈",
   groomFull: "최재민",
   brideFull: "이유빈",
-  date: "2027-11-07",          // 예식 날짜 (YYYY-MM-DD)
-  hour: 13, minute: 0,         // 예식 시간 (24시간제)
-  venueName: "충정로 아벤티움 3층 그랜드홀",
+  date: "2027-10-07",          // 예식 날짜 (YYYY-MM-DD)
+  hour: 14:30, minute: 0,         // 예식 시간 (24시간제)
+  venueName: "충정로 아벤티움 웨딩홀",
   address: "서울특별시 강남구 테헤란로 123",
+  photos: [                    // 갤러리 사진 (photos 폴더에 넣은 파일명. 개수는 자유)
+    "photos/1.jpg", "photos/2.jpg", "photos/3.jpg",
+    "photos/4.jpg", "photos/5.jpg", "photos/6.jpg"
+  ],
+  music: "music.mp3",          // 배경음악 파일 (없으면 음악 버튼이 자동으로 숨겨짐)
+  firebase: {                  // 방명록용 Firebase 설정 (설정 방법은 안내 참고)
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT",
+    appId: "YOUR_APP_ID"
+  },
   howto: [                     // 교통 안내 (필요 없으면 [] 로 비우세요)
     ["지하철", "서울역 3번 출구 도보 5분"],
     ["버스", "OO번, OO번 OO웨딩홀 앞 하차"],
@@ -209,11 +297,11 @@ const INFO = {
   },
   accounts: {                  // 계좌 정보
     "신랑측": [
-      { who: "신랑 최재민", bank: "신한은행", no: "000-0000-000000" },
+      { who: "신랑 최재민", bank: "OO은행", no: "000-0000-000000" },
       { who: "아버지 최영현", bank: "OO은행", no: "000-0000-000000" }
     ],
     "신부측": [
-      { who: "신부 이유빈", bank: "우리은행", no: "000-0000-000000" },
+      { who: "신부 이유빈", bank: "OO은행", no: "000-0000-000000" },
       { who: "아버지 김청우", bank: "OO은행", no: "000-0000-000000" }
     ]
   }
@@ -305,6 +393,145 @@ document.addEventListener("click", e => {
 });
 $("copyAddr").onclick = () => copy(INFO.address, "주소를 복사했습니다");
 $("share").onclick = () => copy(location.href, "링크를 복사했습니다");
+
+/* ---------- 갤러리 ---------- */
+if (!INFO.photos || !INFO.photos.length) {
+  $("gallerySec").hidden = true;
+} else {
+  $("grid").innerHTML = INFO.photos.map((src, i) =>
+    `<button class="ph" type="button" data-i="${i}" aria-label="사진 ${i + 1} 크게 보기"><img src="${src}" alt="웨딩 사진 ${i + 1}" loading="lazy"></button>`
+  ).join("");
+  // 사진 파일이 없으면 빈 칸(옅은 배경)으로 남김
+  $("grid").querySelectorAll("img").forEach(im => im.addEventListener("error", () => im.remove()));
+
+  let cur = 0;
+  const lb = $("lb");
+  const show = i => {
+    cur = (i + INFO.photos.length) % INFO.photos.length;
+    $("lbImg").src = INFO.photos[cur];
+    $("lbImg").alt = `웨딩 사진 ${cur + 1}`;
+    $("lbC").textContent = `${cur + 1} / ${INFO.photos.length}`;
+  };
+  const open = i => { show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; $("lbX").focus(); };
+  const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; };
+  $("grid").addEventListener("click", e => {
+    const b = e.target.closest(".ph");
+    if (b && b.querySelector("img")) open(+b.dataset.i);
+  });
+  $("lbX").onclick = close;
+  $("lbP").onclick = () => show(cur - 1);
+  $("lbN").onclick = () => show(cur + 1);
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+  let sx = 0;
+  lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  });
+}
+
+/* ---------- 배경음악 ---------- */
+(function () {
+  const btn = $("music");
+  if (!INFO.music) return;
+  const bgm = new Audio(INFO.music);
+  bgm.loop = true; bgm.volume = 0.6;
+  let userPaused = false;
+  const sync = () => btn.classList.toggle("paused", bgm.paused);
+  bgm.addEventListener("play", sync);
+  bgm.addEventListener("pause", sync);
+  bgm.addEventListener("error", () => { btn.hidden = true; });
+  bgm.addEventListener("loadedmetadata", () => { btn.hidden = false; });
+  btn.hidden = false;
+  btn.onclick = () => {
+    if (bgm.paused) { userPaused = false; bgm.play().catch(() => {}); }
+    else { userPaused = true; bgm.pause(); }
+  };
+  // 브라우저는 자동재생을 막는 경우가 많아서, 첫 터치 때 재생을 시도
+  bgm.play().catch(() => {});
+  const first = e => {
+    ["click", "touchend"].forEach(t => document.removeEventListener(t, first));
+    if (e.target.closest("#music")) return;
+    if (!userPaused && bgm.paused) bgm.play().catch(() => {});
+  };
+  ["click", "touchend"].forEach(t => document.addEventListener(t, first));
+})();
+
+/* ---------- 방명록 (Firebase Firestore) ---------- */
+(function () {
+  const list = $("gbList"), form = $("gbForm");
+  const FB = INFO.firebase;
+  const fmt = ts => {
+    const d = ts && ts.toDate ? ts.toDate() : new Date();
+    return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+  };
+  if (!FB || !FB.apiKey || FB.apiKey.startsWith("YOUR")) {
+    form.hidden = true;
+    list.innerHTML = '<p class="gb-empty">방명록은 Firebase 설정 후 사용할 수 있습니다.</p>';
+    return;
+  }
+  const load = src => new Promise((ok, no) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+  });
+  const base = "https://www.gstatic.com/firebasejs/10.12.2/";
+  (async () => {
+    try {
+      await load(base + "firebase-app-compat.js");
+      await load(base + "firebase-firestore-compat.js");
+      firebase.initializeApp(FB);
+      const db = firebase.firestore();
+      const col = db.collection("guestbook");
+
+      col.orderBy("createdAt", "desc").limit(50).onSnapshot(snap => {
+        list.innerHTML = "";
+        if (snap.empty) {
+          list.innerHTML = '<p class="gb-empty">첫 번째 축하 메시지를 남겨주세요.</p>';
+          return;
+        }
+        snap.forEach(doc => {
+          const d = doc.data();
+          const item = document.createElement("div"); item.className = "gb-item";
+          const top = document.createElement("div"); top.className = "top";
+          const n = document.createElement("b"); n.textContent = d.name;
+          const t = document.createElement("time"); t.textContent = fmt(d.createdAt);
+          const m = document.createElement("p"); m.textContent = d.message;
+          top.append(n, t); item.append(top, m); list.append(item);
+        });
+      }, () => {
+        list.innerHTML = '<p class="gb-empty">방명록을 불러오지 못했습니다.</p>';
+      });
+
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const name = $("gbName").value.trim(), message = $("gbMsg").value.trim();
+        if (!name || !message) return;
+        let last = 0;
+        try { last = +localStorage.getItem("gbLast") || 0; } catch {}
+        if (Date.now() - last < 30000) { toast("잠시 후 다시 남겨주세요"); return; }
+        const send = $("gbSend"); send.disabled = true;
+        try {
+          await col.add({ name, message, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          try { localStorage.setItem("gbLast", String(Date.now())); } catch {}
+          $("gbMsg").value = "";
+          toast("메시지를 남겼습니다");
+        } catch {
+          toast("등록에 실패했습니다. 다시 시도해주세요");
+        }
+        send.disabled = false;
+      });
+    } catch {
+      form.hidden = true;
+      list.innerHTML = '<p class="gb-empty">방명록을 불러오지 못했습니다.</p>';
+    }
+  })();
+})();
 </script>
 </body>
 </html>
