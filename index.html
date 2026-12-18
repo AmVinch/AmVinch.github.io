@@ -206,9 +206,8 @@
   .gb-form input:focus,.gb-form textarea:focus{outline:2px solid var(--navy);outline-offset:0;border-color:var(--navy);background:#fff}
   .gb-form .btn:disabled{opacity:.5}
   .gb-form .btn{margin-top:0;width:100%;text-align:center}
-  .btn.gray{background:#F3F4F6;color:#555;font-weight:500}
-  .btn.gray:active{background:#E5E7EB}
-  
+.btn.gray{background:#F3F4F6;color:#555;font-weight:500}
+.btn.gray:active{background:#E5E7EB}
   /* 8. 사진 공유 */
   .share-sec h3{font-size:17px;font-weight:600;color:var(--navy);margin-bottom:8px}
   .share-sec p{font-size:14px;color:var(--muted);margin-bottom:26px}
@@ -247,6 +246,7 @@
   .srow .nm{font-size:15px;line-height:1.5}
   .srow .act{display:flex;gap:6px}
   .srow .act a{padding:8px 14px;border-radius:6px;background:#F3F4F6;font-size:13px;font-weight:600;color:#333;text-decoration:none}
+  //.sheet .btn{margin-top:10px}
   .sheet .btn{display:block;width:100%;margin-top:10px}
   .sheet .close{margin-top:18px;background:transparent;color:var(--muted);font-weight:500}
 
@@ -382,8 +382,8 @@
       <input id="gbName" type="text" maxlength="20" placeholder="이름" autocomplete="name" required>
       <textarea id="gbMsg" maxlength="200" placeholder="축하 메시지를 남겨주세요 (200자 이내)" required></textarea>
       <button class="btn fill" id="gbSend" type="submit">남기기</button>
-    </form>
     <button class="btn gray" id="gbClose" type="button">닫기</button>
+    </form>
   </div>
 </div>
 
