@@ -291,7 +291,7 @@ if (/[?&]debug/.test(location.search)) {
 
   <!-- 2. 소개 / 초대글 -->
   <section class="intro">
-    <div class="kicker">💍 <span class="en">WEDDING INVITATION</span></div>
+    <div class="kicker">💍<span class="en">WEDDING INVITATION</span></div>
     <div class="names" id="names"></div>
     <div class="date" id="introDate"></div>
     <div class="vline" id="introVenue"></div>
@@ -609,7 +609,7 @@ function tick(){
     $("cdH").textContent = pad(Math.floor(s % 86400 / 3600));
     $("cdM").textContent = pad(Math.floor(s % 3600 / 60));
     $("cdS").textContent = pad(s % 60);
-    $("cdMsg").innerHTML = `🤵${INFO.groom},👰${INFO.bride}의 결혼식이 <b>${Math.floor(s / 86400)}일</b> 남았습니다.`;
+    $("cdMsg").innerHTML = `${INFO.groom}🤍${INFO.bride}의 결혼식이 <b>${Math.floor(s / 86400)}일</b> 남았습니다.`;
   } else {
     ["cdD","cdH","cdM","cdS"].forEach(id => $(id).textContent = "00");
     $("cdMsg").innerHTML = ms > -6 * 3600e3 ? "<b>오늘</b>, 두 사람이 결혼합니다." : "함께해 주신 모든 분들께 감사드립니다.";
