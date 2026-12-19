@@ -738,13 +738,13 @@ $("howto").innerHTML = INFO.howto.map(([t, g]) => {
 
   
 /* 지도: 카카오 키가 있으면 카카오 지도(주소로 자동 위치), 없으면 좌표가 있을 때만 OpenStreetMap, 둘 다 없으면 숨김 */
-function osmMap(){
-  const box = $("map");
-  if (!hasXY) { box.hidden = true; return; }
-  const la = +INFO.lat, lo = +INFO.lng, d = 0.004;
-  box.hidden = false;
-  box.innerHTML = `<iframe loading="lazy" title="예식장 지도" src="https://www.openstreetmap.org/export/embed.html?bbox=${lo - d},${la - d / 1.75},${lo + d},${la + d / 1.75}&layer=mapnik&marker=${la},${lo}"></iframe>`;
-}
+// function osmMap(){
+//   const box = $("map");
+//   if (!hasXY) { box.hidden = true; return; }
+//   const la = +INFO.lat, lo = +INFO.lng, d = 0.004;
+//   box.hidden = false;
+//   box.innerHTML = `<iframe loading="lazy" title="예식장 지도" src="https://www.openstreetmap.org/export/embed.html?bbox=${lo - d},${la - d / 1.75},${lo + d},${la + d / 1.75}&layer=mapnik&marker=${la},${lo}"></iframe>`;
+// }
 async function initMap(){
   const box = $("map");
   if (!INFO.kakaoKey) { osmMap(); return; }
