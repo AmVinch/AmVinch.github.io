@@ -427,7 +427,7 @@ const INFO = {
   venueName: "채플웨딩홀 아벤티움",
   hall: "3층 단독홀",
   address: "서울 중구 청파로 464 3층",
-  lat: "37.56098338057804", lng: "126.96815066098274",            // 예식장 좌표(선택). 카카오 키를 안 쓸 때 지도를 보이려면 입력 (구글맵에서 예식장을 길게 누르면 좌표가 나옵니다)
+  //lat: "37.56098338057804", lng: "126.96815066098274",            // 예식장 좌표(선택). 카카오 키를 안 쓸 때 지도를 보이려면 입력 (구글맵에서 예식장을 길게 누르면 좌표가 나옵니다)
   howto: [                     // 교통 안내: ["제목", [["첫째 줄", "둘째 줄"], ["다른 묶음 첫째 줄", "둘째 줄"]]]   (필요 없으면 [] )
     ["지하철", [["충정로역(2,5호선) 4번 출구 도보 5분", "서울역(1,4호선,GTX-A,경의중앙선,공항철도,KTX) 15번출구 도보 12분"]]],
     ["버스", [["서울역 버스환승센터(6번승강장)에서 탑승", "6O3번, 7024번 탑승  약 20분 소요"]]],
@@ -738,13 +738,13 @@ $("howto").innerHTML = INFO.howto.map(([t, g]) => {
 
   
 /* 지도: 카카오 키가 있으면 카카오 지도(주소로 자동 위치), 없으면 좌표가 있을 때만 OpenStreetMap, 둘 다 없으면 숨김 */
-// function osmMap(){
-//   const box = $("map");
-//   if (!hasXY) { box.hidden = true; return; }
-//   const la = +INFO.lat, lo = +INFO.lng, d = 0.004;
-//   box.hidden = false;
-//   box.innerHTML = `<iframe loading="lazy" title="예식장 지도" src="https://www.openstreetmap.org/export/embed.html?bbox=${lo - d},${la - d / 1.75},${lo + d},${la + d / 1.75}&layer=mapnik&marker=${la},${lo}"></iframe>`;
-// }
+function osmMap(){
+  const box = $("map");
+  if (!hasXY) { box.hidden = true; return; }
+  const la = +INFO.lat, lo = +INFO.lng, d = 0.004;
+  box.hidden = false;
+  box.innerHTML = `<iframe loading="lazy" title="예식장 지도" src="https://www.openstreetmap.org/export/embed.html?bbox=${lo - d},${la - d / 1.75},${lo + d},${la + d / 1.75}&layer=mapnik&marker=${la},${lo}"></iframe>`;
+}
 async function initMap(){
   const box = $("map");
   if (!INFO.kakaoKey) { osmMap(); return; }
