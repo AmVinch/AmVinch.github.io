@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.add("js")</script>
+<script>
+if (/[?&]debug/.test(location.search)) {
+  window.addEventListener("error", function (e) {
+    var d = document.getElementById("dbg");
+    if (!d) {
+      d = document.createElement("pre"); d.id = "dbg";
+      d.style.cssText = "position:fixed;left:0;right:0;bottom:0;max-height:45%;overflow:auto;margin:0;padding:8px;background:#000;color:#0f0;font:11px/1.4 monospace;z-index:99999;white-space:pre-wrap";
+      document.documentElement.appendChild(d);
+    }
+    d.textContent += (e.message || "오류") + " (줄 " + (e.lineno || "?") + ")\n";
+  });
+}
+</script>
 <title>재민 · 유빈 결혼합니다</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -13,7 +26,7 @@
 <meta property="og:title" content="재민 · 유빈 결혼합니다">
 <meta property="og:description" content="2027년 5월 15일 토요일 오후 1시">
 <!-- 카톡 공유 미리보기 이미지: 반드시 전체 주소(https://…)로 적어야 합니다. 사용자이름/저장소이름을 본인 것으로 바꾸세요 -->
-<meta property="og:image" content="https://AmVinch.github.io/og.jpg">
+<meta property="og:image" content="https://AmVich.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
 <meta name="twitter:card" content="summary_large_image">
@@ -68,10 +81,10 @@
   .btn:focus-visible,summary:focus-visible,.ph:focus-visible,#music:focus-visible,.vsound:focus-visible,.mapbtn:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
 
   /* 1. 표지 */
-  .hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:var(--mist)}
-  .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+  .hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:var(--mist)}
+  .hero .bg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
   .hero .fade{
-    position:absolute;inset:0;pointer-events:none;
+    position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;
     background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 84%,#fff 100%);
   }
   .hero.video .fade{display:none}
@@ -126,7 +139,7 @@
   .ph[hidden]{display:none}
   .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
   #moreBtn{margin-top:28px;padding:10px 28px;font-size:14px;border-radius:8px}
-  .lb{position:fixed;inset:0;background:rgba(10,12,18,.95);display:none;align-items:center;justify-content:center;z-index:50;touch-action:pan-y}
+  .lb{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(10,12,18,.95);display:none;align-items:center;justify-content:center;z-index:50;touch-action:pan-y}
   .lb.open{display:flex}
   .lb img{max-width:100%;max-height:82vh;display:block}
   .lb button{position:absolute;background:none;border:0;color:#fff;cursor:pointer;padding:16px;font-size:28px;line-height:1}
@@ -206,8 +219,9 @@
   .gb-form input:focus,.gb-form textarea:focus{outline:2px solid var(--navy);outline-offset:0;border-color:var(--navy);background:#fff}
   .gb-form .btn:disabled{opacity:.5}
   .gb-form .btn{margin-top:0;width:100%;text-align:center}
-.btn.gray{background:#F3F4F6;color:#555;font-weight:500}
-.btn.gray:active{background:#E5E7EB}
+  .btn.gray{background:#F3F4F6;color:#555;font-weight:500}
+  .btn.gray:active{background:#E5E7EB}
+
   /* 8. 사진 공유 */
   .share-sec h3{font-size:17px;font-weight:600;color:var(--navy);margin-bottom:8px}
   .share-sec p{font-size:14px;color:var(--muted);margin-bottom:26px}
@@ -233,7 +247,7 @@
   #music.paused .off{display:block}
 
   /* 바텀시트 */
-  .sheet-wrap{position:fixed;inset:0;background:rgba(10,12,18,.5);display:none;align-items:flex-end;justify-content:center;z-index:60}
+  .sheet-wrap{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(10,12,18,.5);display:none;align-items:flex-end;justify-content:center;z-index:60}
   .sheet-wrap.open{display:flex}
   .sheet{
     width:100%;max-width:430px;background:#fff;border-radius:16px 16px 0 0;
@@ -246,7 +260,6 @@
   .srow .nm{font-size:15px;line-height:1.5}
   .srow .act{display:flex;gap:6px}
   .srow .act a{padding:8px 14px;border-radius:6px;background:#F3F4F6;font-size:13px;font-weight:600;color:#333;text-decoration:none}
-  //.sheet .btn{margin-top:10px}
   .sheet .btn{display:block;width:100%;margin-top:10px}
   .sheet .close{margin-top:18px;background:transparent;color:var(--muted);font-weight:500}
 
@@ -259,6 +272,12 @@
   }
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   @media (prefers-reduced-motion:reduce){#toast{transition:none}}
+  /* 구형 iOS(15 미만) 보완 */
+  @supports not (aspect-ratio:1/1){
+    .ph{position:relative;height:0;padding-bottom:100%}
+    .ph img{position:absolute;top:0;left:0}
+    .cal-title{margin-bottom:22px}
+  }
 </style>
 </head>
 <body>
@@ -382,7 +401,7 @@
       <input id="gbName" type="text" maxlength="20" placeholder="이름" autocomplete="name" required>
       <textarea id="gbMsg" maxlength="200" placeholder="축하 메시지를 남겨주세요 (200자 이내)" required></textarea>
       <button class="btn fill" id="gbSend" type="submit">남기기</button>
-    <button class="btn gray" id="gbClose" type="button">닫기</button>
+      <button class="btn gray" id="gbClose" type="button">닫기</button>
     </form>
   </div>
 </div>
@@ -421,11 +440,11 @@ const INFO = {
     "밝은 미소로 함께해 주신다면\n평생 소중한 기억으로 간직하겠습니다."
   ],
 
-  heroImage: "1.jpg",   // 표지 사진
+  heroImage: "photos/1.jpg",   // 표지 사진
   heroVideo: "",               // 표지 영상(mp4)을 쓰려면 파일명 입력 (예: "intro.mp4"). 비워두면 사진만 나옵니다
   heroDark: false,             // 어두운 영상일 때 true → 글자가 흰색으로 바뀜
   photos: [                    // 갤러리 사진 (개수 자유)
-    "1.jpg", "2.jpg", "3.jpg"
+    "photos/1.jpg", "photos/2.jpg", "photos/3.jpg"
   ],
   galleryInitial: 9,           // 처음에 보여줄 사진 수 (넘으면 '더보기' 버튼 표시)
   music: "music.mp3",          // 배경음악 (파일이 없으면 버튼이 숨겨짐. 표지 영상을 쓰면 배경음악은 꺼짐)
@@ -437,18 +456,18 @@ const INFO = {
     groom: { father: "최영현", mother: "임승희", relation: "아들" },
     bride: { father: "김청우", mother: "박애숙", relation: "딸" }
   },
-  // contacts: {                  // '연락하기' 버튼에 뜨는 연락처
-  //   "신랑측": [
-  //     { role: "신랑", name: "최재민", tel: "010-0000-0000" },
-  //     { role: "아버지", name: "최영현", tel: "010-0000-0000" },
-  //     { role: "어머니", name: "임승희", tel: "010-0000-0000" }
-  //   ],
-  //   "신부측": [
-  //     { role: "신부", name: "이유빈", tel: "010-0000-0000" },
-  //     { role: "아버지", name: "김청우", tel: "010-0000-0000" },
-  //     { role: "어머니", name: "박애숙", tel: "010-0000-0000" }
-  //   ]
-  // },
+  contacts: {                  // '연락하기' 버튼에 뜨는 연락처
+    "신랑측": [
+      { role: "신랑", name: "최재민", tel: "010-0000-0000" },
+      { role: "아버지", name: "최영현", tel: "010-0000-0000" },
+      { role: "어머니", name: "임승희", tel: "010-0000-0000" }
+    ],
+    "신부측": [
+      { role: "신부", name: "이유빈", tel: "010-0000-0000" },
+      { role: "아버지", name: "김청우", tel: "010-0000-0000" },
+      { role: "어머니", name: "박애숙", tel: "010-0000-0000" }
+    ]
+  },
   accounts: {                  // 계좌 정보 (name: 이름, bank: 은행, no: 계좌번호, holder: 예금주 - 생략하면 name과 같음)
     "신랑측": [
       { name: "최재민", bank: "OO은행", no: "000-0000-000000" },
@@ -485,6 +504,14 @@ const dateStr = `${Y}년 ${M}월 ${D}일 ${dow}요일`;
 const title = `${INFO.groom} · ${INFO.bride} 결혼합니다`;
 const hallFull = [INFO.venueName, INFO.hall].filter(Boolean).join(" ");
 
+function loadScript(src){
+  return new Promise((ok, no) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+  });
+}
+</script>
+<script>
 /* ---------- 토스트 / 복사 ---------- */
 let tt;
 function toast(msg){
@@ -493,14 +520,15 @@ function toast(msg){
 }
 async function copy(text, msg){
   try { await navigator.clipboard.writeText(text); }
-  catch {
+  catch (e) {
     const ta = document.createElement("textarea");
     ta.value = text; document.body.appendChild(ta); ta.select();
     document.execCommand("copy"); ta.remove();
   }
   toast(msg);
 }
-
+</script>
+<script>
 /* ---------- 바텀시트 ---------- */
 function openSheet(ttl, html){
   $("sheetTitle").textContent = ttl;
@@ -515,7 +543,8 @@ function closeSheet(){
 }
 $("sheetClose").onclick = closeSheet;
 $("sheetWrap").addEventListener("click", e => { if (e.target === $("sheetWrap")) closeSheet(); });
-
+</script>
+<script>
 /* ---------- 표지 ---------- */
 document.title = title;
 $("heroImg").src = INFO.heroImage;
@@ -537,7 +566,8 @@ if (INFO.heroVideo) {
   $("hero").appendChild(sb);
   v.addEventListener("error", () => { v.remove(); sb.remove(); });
 }
-
+</script>
+<script>
 /* ---------- 초대글 / 혼주 / 연락하기 ---------- */
 const P = INFO.parents;
 if (P) {
@@ -557,7 +587,8 @@ $("openContact").onclick = () => {
   ).join("");
   openSheet("연락하기", html);
 };
-
+</script>
+<script>
 /* ---------- 달력 + 카운트다운 ---------- */
 $("calTitle").textContent = `${Y}년 ${M}월`;
 const first = new Date(Y, M - 1, 1).getDay();
@@ -585,7 +616,8 @@ function tick(){
   }
 }
 tick(); setInterval(tick, 1000);
-
+</script>
+<script>
 /* ---------- 갤러리 + 라이트박스 ---------- */
 if (!INFO.photos || !INFO.photos.length) {
   $("gallerySec").hidden = true;
@@ -634,7 +666,8 @@ if (!INFO.photos || !INFO.photos.length) {
   });
 }
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("sheetWrap").classList.contains("open")) closeSheet(); });
-
+</script>
+<script>
 /* ---------- 오시는 길 ---------- */
 $("venue").textContent = INFO.venueName;
 $("addr").textContent = INFO.address;
@@ -686,10 +719,11 @@ async function initMap(){
         if (st === kakao.maps.services.Status.OK) draw(+r[0].y, +r[0].x); else osmMap();
       });
     });
-  } catch { osmMap(); }
+  } catch (e) { osmMap(); }
 }
 initMap();
-
+</script>
+<script>
 /* ---------- 계좌 ---------- */
 const COPY_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
 $("accounts").innerHTML = Object.entries(INFO.accounts).map(([side, list]) => `
@@ -705,20 +739,16 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-copy]");
   if (b) copy(b.dataset.copy, "계좌번호를 복사했습니다");
 });
-
+</script>
+<script>
 /* ---------- 사진 공유 ---------- */
 if (INFO.shareUrl) $("shareLink").href = INFO.shareUrl; else $("shareSec").hidden = true;
-
+</script>
+<script>
 /* ---------- 하단: 카카오톡 / 링크복사 / 캘린더 ---------- */
 $("copy").textContent = `© ${Y} by ${INFO.groomEn} & ${INFO.brideEn}.`;
 $("copyLink").onclick = () => copy(location.href, "링크를 복사했습니다");
 
-function loadScript(src){
-  return new Promise((ok, no) => {
-    const s = document.createElement("script");
-    s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s);
-  });
-}
 $("kakaoShare").onclick = async () => {
   const url = location.href;
   if (INFO.kakaoKey) {
@@ -736,10 +766,10 @@ $("kakaoShare").onclick = async () => {
         buttons: [{ title: "청첩장 보기", link: { mobileWebUrl: url, webUrl: url } }]
       });
       return;
-    } catch {}
+    } catch (e) {}
   }
   if (navigator.share) {
-    try { await navigator.share({ title, text: `${dateStr} ${timeStr}`, url }); } catch {}
+    try { await navigator.share({ title, text: `${dateStr} ${timeStr}`, url }); } catch (e) {}
     return;
   }
   copy(url, "링크를 복사했습니다");
@@ -770,7 +800,8 @@ $("calBtn").onclick = () => {
     closeSheet();
   };
 };
-
+</script>
+<script>
 /* ---------- 배경음악 ---------- */
 (function () {
   const btn = $("music");
@@ -795,7 +826,8 @@ $("calBtn").onclick = () => {
   };
   ["click", "touchend"].forEach(t => document.addEventListener(t, firstTouch));
 })();
-
+</script>
+<script>
 /* ---------- 방명록 (Firebase Firestore) ---------- */
 const gbSheet = $("gbSheet");
 const openGb = () => { gbSheet.classList.add("open"); document.body.style.overflow = "hidden"; $("gbName").focus(); };
@@ -853,34 +885,39 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && gbSheet.cl
         const name = $("gbName").value.trim(), message = $("gbMsg").value.trim();
         if (!name || !message) return;
         let lastAt = 0;
-        try { lastAt = +localStorage.getItem("gbLast") || 0; } catch {}
+        try { lastAt = +localStorage.getItem("gbLast") || 0; } catch (e) {}
         if (Date.now() - lastAt < 30000) { toast("잠시 후 다시 남겨주세요"); return; }
         const send = $("gbSend"); send.disabled = true;
         try {
           await col.add({ name, message, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-          try { localStorage.setItem("gbLast", String(Date.now())); } catch {}
+          try { localStorage.setItem("gbLast", String(Date.now())); } catch (e) {}
           $("gbMsg").value = "";
           closeGb();
           toast("메시지를 남겼습니다");
-        } catch { toast("등록에 실패했습니다. 다시 시도해주세요"); }
+        } catch (e) { toast("등록에 실패했습니다. 다시 시도해주세요"); }
         send.disabled = false;
       });
-    } catch {
+    } catch (e) {
       $("gbOpen").hidden = true;
       list.innerHTML = '<p class="gb-empty">방명록을 불러오지 못했습니다.</p>';
     }
   })();
 })();
-
+</script>
+<script>
 /* ---------- 스크롤 등장 효과 ---------- */
 (function () {
   const els = document.querySelectorAll("main section > *, main footer > *");
+  const showAll = () => els.forEach(el => el.classList.add("in"));
   els.forEach(el => el.classList.add("rv"));
-  if (!("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("in")); return; }
-  const io = new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-  }), { threshold: 0.12 });
-  els.forEach(el => io.observe(el));
+  if (!("IntersectionObserver" in window)) { showAll(); return; }
+  try {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }), { threshold: 0.05 });
+    els.forEach(el => io.observe(el));
+  } catch (e) { showAll(); return; }
+  setTimeout(showAll, 2500);   // 어떤 경우에도 내용이 안 보이는 일이 없도록
 })();
 </script>
 </body>
