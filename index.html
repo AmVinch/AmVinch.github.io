@@ -743,7 +743,7 @@ function osmMap(){
   if (!hasXY) { box.hidden = true; return; }
   const la = +INFO.lat, lo = +INFO.lng, d = 0.004;
   box.hidden = false;
-  box.innerHTML = `<iframe loading="lazy" title="예식장 지도" src="https://www.openstreetmap.org/export/embed.html?bbox=${lo - d},${la - d / 1.75},${lo + d},${la + d / 1.75}&layer=mapnik&marker=${la},${lo}"></iframe>`;
+  box.innerHTML = `<iframe loading="lazy" title="예식장 지도" src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=${INFO.kakaoKey}&libraries=services&autoload=false`</iframe>`;
 }
 async function initMap(){
   const box = $("map");
