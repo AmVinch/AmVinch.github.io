@@ -573,7 +573,7 @@ if (INFO.heroVideo) {
 /* ---------- 초대글 / 혼주 / 연락하기 ---------- */
 const P = INFO.parents;
 if (P) {
-  const row = x => `<span class="pf">${x.father} · ${x.mother}의</span><span>${x.relation}</span>`;
+  const row = x => `<span class="pf">${x.father} · ${x.mother}</span><span>의</span><span>${x.relation}</span>`;
   $("parents").innerHTML =
     row(P.groom) + `<span class="pn">${INFO.groom}</span>` +
     row(P.bride) + `<span class="pn">${INFO.bride}</span>`;
