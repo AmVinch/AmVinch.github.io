@@ -451,8 +451,7 @@ const INFO = {
 
   shareUrl: "https://drive.google.com/drive/folders/1rTsNW0rH5v4BBub1htnl75Hgdu7bt7Ci?hl=ko", // 하객 사진 업로드용 링크 (구글포토 공유앨범, 드라이브 폴더 등). 비워두면 섹션이 숨겨짐
   kakaoKey: "24c8c049788dfaa5f95f759ac8e798ab",  // 카카오 JavaScript 키 (없어도 됨). 넣으면 카톡 공유 카드 + 카카오 지도가 켜집니다
-  naverKey: "",                // 네이버 클라우드 지도 Client ID(ncpKeyId): 네이버 지도에 사용
-  mapProvider: "kakao",        // 표시할 지도: "naver" 또는 "kakao" (선택한 쪽 키가 없으면 다른 쪽을 씁니다)
+  //mapProvider: "kakao",        // 표시할 지도: "naver" 또는 "kakao" (선택한 쪽 키가 없으면 다른 쪽을 씁니다)
   
   parents: {                   // 혼주 정보
     groom: { father: "최영현", mother: "임승희", relation: "아들" },
@@ -699,103 +698,72 @@ $("howto").innerHTML = INFO.howto.map(([t, g]) => {
 
   
 /* 지도: 카카오 또는 네이버 지도를 표시 (선택한 쪽 키가 없으면 다른 쪽, 둘 다 없으면 지도 칸 숨김) */
-const withTimeout = (pr, ms) => Promise.race([pr, new Promise(r => setTimeout(() => r(false), ms))]);
+// const withTimeout = (pr, ms) => Promise.race([pr, new Promise(r => setTimeout(() => r(false), ms))]);
 
-function kakaoMap(){
-  return withTimeout((async () => {
-    try {
-      await loadScript(`https://dapi.kakao.com/v2/maps/sdk.js?appkey=${INFO.kakaoKey}&libraries=services&autoload=false`);
-    } catch (e) { return false; }
-    return new Promise(ok => {
-      kakao.maps.load(() => {
-        const box = $("map");
-        const draw = (la, lo) => {
-          box.hidden = false;
-          const pos = new kakao.maps.LatLng(la, lo);
-          const map = new kakao.maps.Map(box, { center: pos, level: 3, draggable: false, scrollwheel: false });
-          new kakao.maps.Marker({ position: pos, map });
-          ok(true);
-        };
-        if (hasXY) draw(+INFO.lat, +INFO.lng);
-        else new kakao.maps.services.Geocoder().addressSearch(INFO.address, (r, st) => {
-          if (st === kakao.maps.services.Status.OK) draw(+r[0].y, +r[0].x); else ok(false);
-        });
-      });
-    });
-  })(), 10000);
-}
-
-function naverMap(){
-  return withTimeout((async () => {
-    const box = $("map");
-    window.navermap_authFailure = () => { box.hidden = true; };   // 키/도메인 인증 실패 시 지도 칸 숨김
-    try {
-      await loadScript(`https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${INFO.naverKey}` + (hasXY ? "" : "&submodules=geocoder"));
-    } catch (e) { return false; }
-    const draw = (la, lo) => {
-      box.hidden = false;
-      const pos = new naver.maps.LatLng(la, lo);
-      const map = new naver.maps.Map(box, {
-        center: pos, zoom: 16,
-        draggable: false, pinchZoom: false, scrollWheel: false, keyboardShortcuts: false,
-        disableDoubleTapZoom: true, disableDoubleClickZoom: true, disableTwoFingerTapZoom: true,
-        zoomControl: false, mapDataControl: false
-      });
-      new naver.maps.Marker({ position: pos, map });
-      return true;
-    };
-    if (hasXY) return draw(+INFO.lat, +INFO.lng);
-    return new Promise(ok => {
-      const run = () => naver.maps.Service.geocode({ query: INFO.address }, (st, res) => {
-        const a = res && res.v2 && res.v2.addresses;
-        if (st === naver.maps.Service.Status.OK && a && a.length) ok(draw(+a[0].y, +a[0].x)); else ok(false);
-      });
-      if (naver.maps.Service) run(); else naver.maps.onJSContentLoaded = run;
-    });
-  })(), 10000);
-}
-
-async function initMap(){
-  const order = INFO.mapProvider === "kakao" ? ["kakao", "naver"] : ["naver", "kakao"];
-  for (const k of order) {
-    try {
-      if (k === "kakao" && INFO.kakaoKey && await kakaoMap()) return;
-      if (k === "naver" && INFO.naverKey && await naverMap()) return;
-    } catch (e) {}
-  }
-  $("map").hidden = true;
-}
-initMap();
-
-  
-// /* 지도: 카카오 키가 있으면 카카오 지도(주소로 자동 위치), 없으면 좌표가 있을 때만 OpenStreetMap, 둘 다 없으면 숨김 */
-// function osmMap(){
-//   const box = $("map");
-//   if (!hasXY) { box.hidden = true; return; }
-//   const la = +INFO.lat, lo = +INFO.lng, d = 0.004;
-//   box.hidden = false;
-//   box.innerHTML = `<iframe loading="lazy" title="예식장 지도" src="https://www.openstreetmap.org/export/embed.html?bbox=${lo - d},${la - d / 1.75},${lo + d},${la + d / 1.75}&layer=mapnik&marker=${la},${lo}"></iframe>`;
-// }
-// async function initMap(){
-//   const box = $("map");
-//   if (!INFO.kakaoKey) { osmMap(); return; }
-//   try {
-//     await loadScript(`https://dapi.kakao.com/v2/maps/sdk.js?appkey=${INFO.kakaoKey}&libraries=services&autoload=false`);
-//     kakao.maps.load(() => {
-//       const draw = (la, lo) => {
-//         box.hidden = false;
-//         const pos = new kakao.maps.LatLng(la, lo);
-//         const map = new kakao.maps.Map(box, { center: pos, level: 3, draggable: false, scrollwheel: false });
-//         new kakao.maps.Marker({ position: pos, map });
-//       };
-//       if (hasXY) draw(+INFO.lat, +INFO.lng);
-//       else new kakao.maps.services.Geocoder().addressSearch(INFO.address, (r, st) => {
-//         if (st === kakao.maps.services.Status.OK) draw(+r[0].y, +r[0].x); else osmMap();
+// function kakaoMap(){
+//   return withTimeout((async () => {
+//     try {
+//       await loadScript(`https://dapi.kakao.com/v2/maps/sdk.js?appkey=${INFO.kakaoKey}&libraries=services&autoload=false`);
+//     } catch (e) { return false; }
+//     return new Promise(ok => {
+//       kakao.maps.load(() => {
+//         const box = $("map");
+//         const draw = (la, lo) => {
+//           box.hidden = false;
+//           const pos = new kakao.maps.LatLng(la, lo);
+//           const map = new kakao.maps.Map(box, { center: pos, level: 3, draggable: false, scrollwheel: false });
+//           new kakao.maps.Marker({ position: pos, map });
+//           ok(true);
+//         };
+//         if (hasXY) draw(+INFO.lat, +INFO.lng);
+//         else new kakao.maps.services.Geocoder().addressSearch(INFO.address, (r, st) => {
+//           if (st === kakao.maps.services.Status.OK) draw(+r[0].y, +r[0].x); else ok(false);
+//         });
 //       });
 //     });
-//   } catch (e) { osmMap(); }
+//   })(), 10000);
+// }
+
+// async function initMap(){
+//   const order = INFO.mapProvider === "kakao" ? ["kakao", "naver"] : ["naver", "kakao"];
+//   for (const k of order) {
+//     try {
+//       if (k === "kakao" && INFO.kakaoKey && await kakaoMap()) return;
+//     } catch (e) {}
+//   }
+//   $("map").hidden = true;
 // }
 // initMap();
+
+  
+/* 지도: 카카오 키가 있으면 카카오 지도(주소로 자동 위치), 없으면 좌표가 있을 때만 OpenStreetMap, 둘 다 없으면 숨김 */
+function osmMap(){
+  const box = $("map");
+  if (!hasXY) { box.hidden = true; return; }
+  const la = +INFO.lat, lo = +INFO.lng, d = 0.004;
+  box.hidden = false;
+  box.innerHTML = `<iframe loading="lazy" title="예식장 지도" src="https://www.openstreetmap.org/export/embed.html?bbox=${lo - d},${la - d / 1.75},${lo + d},${la + d / 1.75}&layer=mapnik&marker=${la},${lo}"></iframe>`;
+}
+async function initMap(){
+  const box = $("map");
+  if (!INFO.kakaoKey) { osmMap(); return; }
+  try {
+    await loadScript(`https://dapi.kakao.com/v2/maps/sdk.js?appkey=${INFO.kakaoKey}&libraries=services&autoload=false`);
+    kakao.maps.load(() => {
+      const draw = (la, lo) => {
+        box.hidden = false;
+        const pos = new kakao.maps.LatLng(la, lo);
+        const map = new kakao.maps.Map(box, { center: pos, level: 3, draggable: false, scrollwheel: false });
+        new kakao.maps.Marker({ position: pos, map });
+      };
+      if (hasXY) draw(+INFO.lat, +INFO.lng);
+      else new kakao.maps.services.Geocoder().addressSearch(INFO.address, (r, st) => {
+        if (st === kakao.maps.services.Status.OK) draw(+r[0].y, +r[0].x); else osmMap();
+      });
+    });
+  } catch (e) { osmMap(); }
+}
+initMap();
 </script>
 <script>
 /* ---------- 계좌 ---------- */
