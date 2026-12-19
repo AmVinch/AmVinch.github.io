@@ -427,7 +427,7 @@ const INFO = {
   venueName: "채플웨딩홀 아벤티움",
   hall: "3층 단독홀",
   address: "서울 중구 청파로 464 3층",
-  lat: "", lng: "",            // 예식장 좌표(선택). 카카오 키를 안 쓸 때 지도를 보이려면 입력 (구글맵에서 예식장을 길게 누르면 좌표가 나옵니다)
+  lat: "37.56098338057804", lng: "126.96815066098274",            // 예식장 좌표(선택). 카카오 키를 안 쓸 때 지도를 보이려면 입력 (구글맵에서 예식장을 길게 누르면 좌표가 나옵니다)
   howto: [                     // 교통 안내: ["제목", [["첫째 줄", "둘째 줄"], ["다른 묶음 첫째 줄", "둘째 줄"]]]   (필요 없으면 [] )
     ["지하철", [["2호선 OO역 3번 출구", "도보 약 5분"]]],
     ["버스", [["OO역 앞에서 탑승", "OO번, OO번 탑승"]]],
@@ -501,7 +501,7 @@ const ampm = INFO.hour < 12 ? "오전" : "오후";
 const h12 = INFO.hour % 12 === 0 ? 12 : INFO.hour % 12;
 const timeStr = `${ampm} ${h12}시` + (INFO.minute ? ` ${INFO.minute}분` : "");
 const dateStr = `${Y}년 ${M}월 ${D}일 ${dow}요일`;
-const title = `${INFO.groom} · ${INFO.bride} 결혼합니다`;
+const title = `${INFO.groom}🤵${INFO.bride}👰`;
 const hallFull = [INFO.venueName, INFO.hall].filter(Boolean).join(" ");
 
 function loadScript(src){
@@ -609,7 +609,7 @@ function tick(){
     $("cdH").textContent = pad(Math.floor(s % 86400 / 3600));
     $("cdM").textContent = pad(Math.floor(s % 3600 / 60));
     $("cdS").textContent = pad(s % 60);
-    $("cdMsg").innerHTML = `${INFO.groom}, ${INFO.bride}의 결혼식이 <b>${Math.floor(s / 86400)}일</b> 남았습니다.`;
+    $("cdMsg").innerHTML = `🤵${INFO.groom},👰${INFO.bride}의 결혼식이 <b>${Math.floor(s / 86400)}일</b> 남았습니다.`;
   } else {
     ["cdD","cdH","cdM","cdS"].forEach(id => $(id).textContent = "00");
     $("cdMsg").innerHTML = ms > -6 * 3600e3 ? "<b>오늘</b>, 두 사람이 결혼합니다." : "함께해 주신 모든 분들께 감사드립니다.";
