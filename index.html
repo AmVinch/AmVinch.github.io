@@ -771,7 +771,7 @@ initMap();
 const COPY_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
 $("accounts").innerHTML = Object.entries(INFO.accounts).map(([side, list]) => `
   <details class="acc-group" open>
-    <summary>${side} 측 마음전할 곳</summary>
+    <summary>${side} 마음전할 곳</summary>
     ${list.map(a => `
       <div class="acct">
         <div><div class="nm">${a.name}</div><div class="bk">${a.bank} (예금주 : ${a.holder || a.name}) ${a.no}</div></div>
