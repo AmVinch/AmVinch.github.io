@@ -673,11 +673,12 @@ $("venue").textContent = INFO.venueName;
 $("addr").textContent = INFO.address;
 $("hall").textContent = INFO.hall || "";
 const q = encodeURIComponent(`${INFO.venueName} ${INFO.address}`);
+const q1 = encodeURIComponent(`${INFO.venueName}`);
 const hasXY = INFO.lat && INFO.lng;
 $("kakao").href = hasXY
   ? `https://map.kakao.com/link/to/${encodeURIComponent(INFO.venueName)},${INFO.lat},${INFO.lng}`
   : `https://map.kakao.com/link/search/${q}`;
-$("naver").href = `https://map.naver.com/p/search/${q}`;
+$("naver").href = `https://map.naver.com/p/search/${q1}`;
 $("google").href = `https://www.google.com/maps/search/?api=1&query=${q}`;
 
 const ICONS = {
