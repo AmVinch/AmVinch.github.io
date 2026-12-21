@@ -20,13 +20,13 @@
   if (on) window.addEventListener("error", function (e) { window.dbg((e.message || "오류") + " (줄 " + (e.lineno || "?") + ")"); });
 })();
 </script>
-<title>재민 · 유빈 결혼합니다</title>
+<title>재민🤵🏻 ❤️ 유빈👰🏻‍♀️</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="2027년 10월 23일 토요일 오후 3시 30분">
 <meta property="og:type" content="website">
-<meta property="og:title" content="재민 · 유빈 결혼합니다">
+<meta property="og:title" content="재민🤵🏻 ❤️ 유빈👰🏻‍♀️">
 <meta property="og:description" content="2027년 10월 23일 토요일 오후 3시 30분">
 <!-- 카톡 공유 미리보기 이미지: 반드시 전체 주소(https://…)로 적어야 합니다. 사용자이름/저장소이름을 본인 것으로 바꾸세요 -->
 <meta property="og:image" content="https://AmVinch.github.io/photo/og.jpg">
@@ -509,7 +509,7 @@ const ampm = INFO.hour < 12 ? "오전" : "오후";
 const h12 = INFO.hour % 12 === 0 ? 12 : INFO.hour % 12;
 const timeStr = `${ampm} ${h12}시` + (INFO.minute ? ` ${INFO.minute}분` : "");
 const dateStr = `${Y}년 ${M}월 ${D}일 ${dow}요일`;
-const title = `${INFO.groom} · ${INFO.bride} 결혼합니다`;
+const title = `${INFO.groom}🤵🏻 ❤️ ${INFO.bride}👰🏻‍♀️ 결혼합니다`;
 const hallFull = [INFO.venueName, INFO.hall].filter(Boolean).join(" ");
 
 function loadScript(src){
@@ -622,7 +622,7 @@ function tick(){
     $("cdH").textContent = pad(Math.floor(s % 86400 / 3600));
     $("cdM").textContent = pad(Math.floor(s % 3600 / 60));
     $("cdS").textContent = pad(s % 60);
-    $("cdMsg").innerHTML = `${INFO.groom}, ${INFO.bride}의 결혼식이 <b>${Math.floor(s / 86400)}일</b> 남았습니다.`;
+    $("cdMsg").innerHTML = `${INFO.groom}🤵🏻❤️ ${INFO.bride}👰🏻‍♀️의 결혼식이 <b>${Math.floor(s / 86400)}일</b> 남았습니다.`;
   } else {
     ["cdD","cdH","cdM","cdS"].forEach(id => $(id).textContent = "00");
     $("cdMsg").innerHTML = ms > -6 * 3600e3 ? "<b>오늘</b>, 두 사람이 결혼합니다." : "함께해 주신 모든 분들께 감사드립니다.";
@@ -852,7 +852,7 @@ $("kakaoShare").onclick = async () => {
 const utc = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 $("calBtn").onclick = () => {
   const end = new Date(wedding.getTime() + (INFO.durationMin || 120) * 60000);
-  const ttl = `${INFO.groomFull} ♡ ${INFO.brideFull} 결혼식`;
+  const ttl = `${INFO.groomFull}🤵🏻 ❤️ ${INFO.brideFull}👰🏻‍♀️ 결혼식`;
   const loc = `${hallFull} (${INFO.address})`;
   const g = "https://calendar.google.com/calendar/render?action=TEMPLATE"
     + `&text=${encodeURIComponent(ttl)}&dates=${utc(wedding)}/${utc(end)}`
